@@ -56,7 +56,10 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const { count } = useCart();
   const pathname = usePathname();
-  const close = () => setOpen(false);
+  const close = () => {
+    document.body.classList.remove("no-scroll");
+    setOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -89,13 +92,16 @@ export default function Header() {
   };
 
   return (
-    <header
-      className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled || open
-          ? "border-border bg-white/95 backdrop-blur-md"
-          : "border-border/60 bg-white/90 backdrop-blur-sm"
-      }`}
-    >
+    <>
+      <header
+        className={`site-header fixed inset-x-0 top-0 z-[51] border-b transition-colors duration-200 ${
+          open
+            ? "border-border bg-white"
+            : scrolled
+              ? "border-border bg-white/95 backdrop-blur-md"
+              : "border-border/60 bg-white/90 backdrop-blur-sm"
+        }`}
+      >
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between px-5 md:px-8 lg:h-[76px]">
         {/* Brand */}
         <Link
@@ -194,15 +200,16 @@ export default function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer (sibling of header so header backdrop-blur never traps fixed positioning) */}
       {open && (
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-border bg-white lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-border bg-white lg:hidden"
         >
-          <div className="mx-auto flex min-h-full w-full max-w-[1280px] flex-col px-5 pb-10 pt-2">
+          <div className="mx-auto flex min-h-full w-full max-w-[1280px] flex-col px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-2">
             <ul className="flex list-none flex-col divide-y divide-border">
               {NAV_LINKS.map((item) => (
                 <li key={item.label}>
@@ -238,6 +245,6 @@ export default function Header() {
           </div>
         </nav>
       )}
-    </header>
+    </>
   );
 }

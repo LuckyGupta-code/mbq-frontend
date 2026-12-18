@@ -225,18 +225,21 @@ function Qodes() {
       text: "Curious about your muscle-related traits and training? Explore selected genetic information alongside your training experience and fitness goals.",
       image: "/test-kits/muscle-qode.png",
       dot: "bg-teal",
+      href: "/test-kits/muscle-qode",
     },
     {
       name: "Caffeine Qode",
       text: "Ever wondered why people respond differently to coffee? Explore selected genetic information on caffeine processing alongside your habits and sleep context.",
       image: "/test-kits/caffeine-qode.png",
       dot: "bg-periwinkle",
+      href: "/test-kits/caffeine-qode",
     },
     {
       name: "Hair Qode",
       text: "Interested in your hair characteristics? Explore selected genetic information associated with hair traits alongside your observations and hair-care context.",
       image: "/test-kits/hair-qode.png",
       dot: "bg-purple",
+      href: "/test-kits/hair-qode",
     },
   ];
 
@@ -254,15 +257,16 @@ function Qodes() {
           {qodes.map((q) => (
             <Link
               key={q.name}
-              href={LINKS.kits}
+              href={q.href}
+              {...getNewTabProps(q.href)}
               className="group flex flex-col rounded-[16px] border-[1.5px] border-lavender-light bg-white p-5 transition-shadow hover:border-purple hover:shadow-md"
             >
               <Image
                 src={q.image}
-                alt={`${q.name} DNA test kit`}
-                width={333}
-                height={333}
-                className="aspect-square w-full rounded-[16px] object-cover"
+                alt={`${q.name} buccal swab DNA test kit`}
+                width={400}
+                height={300}
+                className="aspect-[4/3] w-full rounded-[12px] object-cover"
               />
               <h3 className="mt-5 flex items-center gap-2 font-heading text-[22px] font-bold leading-[28px] text-ink-strong">
                 <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${q.dot}`} />

@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import TestKitCards from "@/app/components/sections/TestKitCards";
-   import BlogCards from "@/app/components/sections/BlogCards";
-   import { useCart } from "@/app/components/cart/CartContext";
-   import KitInsights from "@/app/components/sections/KitInsights";
+import BlogCards from "@/app/components/sections/BlogCards";
+import { useCart } from "@/app/components/cart/CartContext";
+import KitInsights from "@/app/components/sections/KitInsights";
+import type { BlogItem } from "@/lib/strapi";
 
 /* ---------------------------------------------------------------
    Blogs (unchanged)
@@ -445,8 +446,10 @@ export function SimpleTestKits() {
 
 export default function SimpleTestKitsV2AndBlogs({
   children,
+  blogs,
 }: {
   children?: React.ReactNode;
+  blogs?: BlogItem[];
 }) {
   return (
     <>
@@ -466,7 +469,7 @@ export default function SimpleTestKitsV2AndBlogs({
           </h2>
 
           <div className="mt-12 md:mt-[76px]">
-            <BlogCards />
+            <BlogCards blogs={blogs} />
           </div>
         </div>
       </section>

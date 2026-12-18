@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { getNewTabProps } from "@/lib/linkTarget";
 import {
@@ -37,13 +38,14 @@ export function BlogCard({ blog, compact = false }: BlogCardProps) {
             "linear-gradient(#fff,#fff) padding-box, linear-gradient(180deg,#A641CF,#6083C0,#4AB3B1) border-box",
         }}
       >
-        <div className="aspect-[331/227] w-full overflow-hidden rounded-lg bg-border">
+        <div className="relative aspect-[331/227] w-full overflow-hidden rounded-lg bg-border">
           {cover && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={cover}
               alt={blog.cover?.alternativeText || blog.title}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              fill
+              sizes="(min-width: 1024px) 420px, (min-width: 768px) 340px, 85vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
           )}
         </div>

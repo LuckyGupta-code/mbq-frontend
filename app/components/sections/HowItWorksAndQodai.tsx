@@ -9,21 +9,21 @@ const steps = [
     subtitle: "Understand what makes you, you.",
     description:
       "We decode insights from your genetics and lifestyle to reveal how your body naturally responds.",
-    icon: "/images/how-it-works/quiz.png",
+    icon: "/images/how-it-works/quiz.webp",
   },
   {
     title: "Explore Your DNA",
     subtitle: "Turn insights into action.",
     description:
       "We combine your biology, lifestyle and AI-powered guidance to create simple, personalized plans you can follow.",
-    icon: "/images/how-it-works/kit.png",
+    icon: "/images/how-it-works/kit.webp",
   },
   {
     title: "Understand Your Insights",
     subtitle: "Build a healthier, brighter tomorrow.",
     description:
       "As you take action, you continue to evolve — building better habits, improved well-being and a more fulfilling life.",
-    icon: "/images/how-it-works/report.png",
+    icon: "/images/how-it-works/report.webp",
   },
 ];
 

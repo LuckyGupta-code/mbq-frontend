@@ -44,7 +44,7 @@ const ITEMS: LifestyleItem[] = [
     text: "Your sleep + caffeine history inform timing suggestion. Not prescriptive, just contextual.",
     gradient: "from-pastel-mint to-pastel-lemon",
     icon: {
-      src: "/images/beyond-lifestyle/coffee.png",
+      src: "/images/beyond-lifestyle/coffee.webp",
       width: 90,
       height: 90,
       left: 106,
@@ -52,7 +52,7 @@ const ITEMS: LifestyleItem[] = [
       rotate: 0,
     },
     decor: {
-      src: "/images/beyond-lifestyle/pillow.png",
+      src: "/images/beyond-lifestyle/pillow.webp",
       width: 390,
       height: 260,
       side: "left",
@@ -62,7 +62,7 @@ const ITEMS: LifestyleItem[] = [
         m: { width: 160, height: 107, offset: -85, top: 105 },
     },
     mobileDecor: {
-  src: "/images/beyond-lifestyle/pillow.png",
+  src: "/images/beyond-lifestyle/pillow.webp",
   width: 165, height: 111, side: "left", offset: -85, top: 105,
   figmaRotation: -16.91,
 },
@@ -72,7 +72,7 @@ const ITEMS: LifestyleItem[] = [
     text: "Power vs endurance leaning considered alongside recent activity, not used to diagnose ability.",
     gradient: "from-pastel-blush to-pastel-sky",
     icon: {
-      src: "/images/beyond-lifestyle/dumbbell.png",
+      src: "/images/beyond-lifestyle/dumbbell.webp",
       width: 90,
       height: 90,
       left: 98,
@@ -82,7 +82,7 @@ const ITEMS: LifestyleItem[] = [
     decor: [
   // upper shoe (left shoe of the pair)
   {
-    src: "/images/beyond-lifestyle/shoes.png",
+    src: "/images/beyond-lifestyle/shoes.webp",
     width: 200,
     height: 230,
     side: "right",
@@ -94,7 +94,7 @@ const ITEMS: LifestyleItem[] = [
   },
   // lower shoe (right shoe of the pair), moved up and tilted toward the upper one
   {
-    src: "/images/beyond-lifestyle/shoes.png",
+    src: "/images/beyond-lifestyle/shoes.webp",
     width: 130,
     height: 230,
     side: "right",
@@ -109,7 +109,7 @@ const ITEMS: LifestyleItem[] = [
 mobileDecor: [
   // upper shoe
   {
-    src: "/images/beyond-lifestyle/shoes.png",
+    src: "/images/beyond-lifestyle/shoes.webp",
     width: 100, height: 115, side: "right", offset: -35, top: 10,
     figmaRotation: -27.07,
     crop: true,
@@ -117,7 +117,7 @@ mobileDecor: [
   },
   // lower shoe, tucked close under the upper one
   {
-    src: "/images/beyond-lifestyle/shoes.png",
+    src: "/images/beyond-lifestyle/shoes.webp",
     width: 65, height: 115, side: "right", offset: -20, top: 48,
     figmaRotation: -50,
     crop: true,
@@ -130,7 +130,7 @@ mobileDecor: [
     text: "Family history + observed pattern + genetic associations presented with transparent uncertainty.",
     gradient: "from-pastel-fog to-pastel-fog-deep",
     icon: {
-      src: "/images/beyond-lifestyle/oil.png",
+      src: "/images/beyond-lifestyle/oil.webp",
       width: 142,
       height: 95,
       left: 66,
@@ -138,7 +138,7 @@ mobileDecor: [
       rotate: -9,
     },
     decor: {
-      src: "/images/beyond-lifestyle/hairbrush.png",
+      src: "/images/beyond-lifestyle/hairbrush.webp",
       width: 340,
       height: 226,
       side: "left",
@@ -148,7 +148,7 @@ mobileDecor: [
        m: { width: 150, height: 100, offset: -85, top: 150 },
     },
     mobileDecor: {
-  src: "/images/beyond-lifestyle/hairbrush.png",
+  src: "/images/beyond-lifestyle/hairbrush.webp",
   width: 165, height: 110, side: "left", offset: -85, top: 135,
   flipX: true,
 },

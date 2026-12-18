@@ -58,7 +58,7 @@ export default function FounderStory() {
           <div className="flex items-center gap-4">
             <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
               <Image
-                src="/founder.png"
+                src="/founder.webp"
                 alt="Naveen Sai Chowdary, founder of MyBodyQode"
                 fill
                 sizes="48px"

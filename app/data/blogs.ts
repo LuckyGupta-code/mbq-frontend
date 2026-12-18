@@ -13,7 +13,7 @@ export const BLOGS: Blog[] = [
     title: "Your Body Has a Code: How to Understand What Your Body Really Needs",
     description:
       "Your body communicates through energy levels, sleep patterns, mood, and everyday habits. Discover how to recognize these signals and make better choices for your overall well-being.",
-    image: "/images/blogs/blog-1.png",
+    image: "/images/blogs/blog-1.webp",
   },
   {
     slug: "eat-for-your-genes",
@@ -21,7 +21,7 @@ export const BLOGS: Blog[] = [
     title: "Eat for Your Genes: How Nutrition Can Be Personal",
     description:
       "Your body communicates through energy levels, sleep patterns, mood, and everyday habits. Discover how to recognize these signals and make better choices for your overall well-being.",
-    image: "/images/blogs/blog-2.png",
+    image: "/images/blogs/blog-2.webp",
   },
   {
     slug: "your-body-has-a-code-3",
@@ -29,6 +29,6 @@ export const BLOGS: Blog[] = [
     title: "Your Body Has a Code: How to Understand What Your Body Really Needs",
     description:
       "Your body communicates through energy levels, sleep patterns, mood, and everyday habits. Discover how to recognize these signals and make better choices for your overall well-being.",
-    image: "/images/blogs/blog-3.png",
+    image: "/images/blogs/blog-3.webp",
   },
 ];

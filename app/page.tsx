@@ -14,12 +14,28 @@ import QuizAndHowItWorks from "@/app/components/sections/QuizAndHowItWorks";
 import BeyondLifestyle from "@/app/components/sections/BeyondLifestyle";
 import MBQEcosystem from "@/app/components/sections/MBQEcosystem";
 import { getSeo } from "@/lib/seo";
+import { getArticles, type BlogItem } from "@/lib/strapi";
+
+export const dynamic = "force-dynamic";
 
 export function generateMetadata() {
   return getSeo("home");
 }
 
-export default function Home() {
+async function getHomeBlogs(): Promise<BlogItem[]> {
+  try {
+    return await getArticles({ limit: 9 });
+  } catch (error) {
+    if ((error as { digest?: string } | null)?.digest === "DYNAMIC_SERVER_USAGE") {
+      throw error;
+    }
+    console.warn("[blogs] failed to load homepage articles from Strapi, using empty fallback");
+    return [];
+  }
+}
+
+export default async function Home() {
+  const blogs = await getHomeBlogs();
   return (
     <>
       <Header />
@@ -31,7 +47,7 @@ export default function Home() {
         <WhyMBQ />
         <BeyondLifestyle />
         <DataPrivacy />
-        <SimpleTestKitsV2AndBlogs>
+        <SimpleTestKitsV2AndBlogs blogs={blogs}>
           {/* <BBPWKHAS /> */}
           {/* <WhatIsMyBodyQode /> */}
           <ReadyToKnowYourQode />

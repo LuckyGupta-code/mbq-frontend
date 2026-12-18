@@ -75,7 +75,7 @@ export default function WhyMBQ() {
         }}
       >
         <Image
-  src="/images/beyond-lifestyle/bg-image.png"
+  src="/images/beyond-lifestyle/bg-image.webp"
   alt=""
   fill
   sizes="100vw"

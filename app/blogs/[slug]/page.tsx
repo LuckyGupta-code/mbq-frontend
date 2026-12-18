@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -67,8 +68,21 @@ function renderInlineMarkdown(text: string): ReactNode[] {
     });
 }
 
+type RichTextNode = {
+  type?: string;
+  url?: string;
+  text?: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  code?: boolean;
+  level?: number;
+  format?: string;
+  children?: RichTextNode[];
+};
+
 /* Render inline Strapi rich-text nodes if the field returns an array. */
-function renderInline(children: any[] = []): ReactNode[] {
+function renderInline(children: RichTextNode[] = []): ReactNode[] {
   return children.map((child, index) => {
     if (child.type === "link") {
       return (
@@ -95,7 +109,7 @@ function renderInline(children: any[] = []): ReactNode[] {
 }
 
 /* Render structured rich-text blocks, when Strapi returns an array. */
-function renderStructuredText(items: any[]): ReactNode[] {
+function renderStructuredText(items: RichTextNode[]): ReactNode[] {
   return items.map((item, index) => {
     switch (item.type) {
       case "heading": {
@@ -111,7 +125,7 @@ function renderStructuredText(items: any[]): ReactNode[] {
 
         return (
           <Tag key={index}>
-            {item.children?.map((child: any, childIndex: number) => (
+            {item.children?.map((child: RichTextNode, childIndex: number) => (
               <li key={childIndex}>
                 {child.type === "list"
                   ? renderStructuredText([child])
@@ -254,22 +268,34 @@ function renderBody(body: unknown): ReactNode {
   }
 
   if (Array.isArray(body)) {
-    return renderStructuredText(body);
+    return renderStructuredText(body as RichTextNode[]);
   }
 
   return null;
 }
 
-function getMediaFromBlock(block: Record<string, any>) {
+type MediaBlockValue = {
+  data?: { attributes?: Record<string, unknown> } & Record<string, unknown>;
+  attributes?: Record<string, unknown>;
+  width?: number | string;
+  height?: number | string;
+  alternativeText?: string | null;
+  caption?: string | null;
+  url?: string | null;
+};
+
+function getMediaFromBlock(block: Record<string, unknown>): MediaBlockValue | null {
+  const media = block.media as MediaBlockValue | undefined;
+  const image = block.image as MediaBlockValue | undefined;
   return (
-    block.media?.data?.attributes ??
-    block.media?.data ??
-    block.media?.attributes ??
-    block.media ??
-    block.image?.data?.attributes ??
-    block.image?.data ??
-    block.image?.attributes ??
-    block.image ??
+    media?.data?.attributes ??
+    media?.data ??
+    media?.attributes ??
+    media ??
+    image?.data?.attributes ??
+    image?.data ??
+    image?.attributes ??
+    image ??
     null
   );
 }
@@ -331,12 +357,16 @@ export default async function BlogDetailPage({ params }: Props) {
           </h1>
 
           {cover && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={cover}
-              alt={article.cover?.alternativeText || article.title}
-              className="mt-6 block aspect-[2.57/1] w-full rounded-2xl object-cover"
-            />
+            <div className="relative mt-6 aspect-[2.57/1] w-full overflow-hidden rounded-2xl bg-border">
+              <Image
+                src={cover}
+                alt={article.cover?.alternativeText || article.title}
+                fill
+                priority
+                sizes="(min-width: 1126px) 1062px, calc(100vw - 40px)"
+                className="object-cover"
+              />
+            </div>
           )}
           {/* Description + blocks, in the order they appear in Strapi */}
           <div className="blog-prose mt-6 md:mt-8">
@@ -361,10 +391,12 @@ export default async function BlogDetailPage({ params }: Props) {
 
                 return (
                   <figure key={`${component}-${index}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={src}
                       alt={media?.alternativeText || article.title}
+                      width={Number(media?.width) || 1200}
+                      height={Number(media?.height) || 675}
+                      sizes="(min-width: 1126px) 1062px, calc(100vw - 40px)"
                       className="h-auto w-full rounded-[12px] object-cover"
                     />
                     {media?.caption && (

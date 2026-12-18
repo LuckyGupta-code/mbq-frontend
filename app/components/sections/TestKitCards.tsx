@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useReveal } from "@/app/components/hooks/useReveal";
+import { getNewTabProps } from "@/lib/linkTarget";
 
 export type PlanKey = "lite" | "pro";
 
@@ -14,8 +16,37 @@ type PlanInfo = {
   price: string;
 };
 
+type CardTheme = {
+  hoverBorder: string;
+  selectedOption: string;
+  selectedDot: string;
+  hoverCta: string;
+};
+
+const KIT_THEMES: Record<string, CardTheme> = {
+  muscle: {
+    hoverBorder: "hover:border-teal",
+    selectedOption: "border-teal bg-teal/8",
+    selectedDot: "border-teal bg-teal",
+    hoverCta: "hover:bg-teal-deep",
+  },
+  caffeine: {
+    hoverBorder: "hover:border-periwinkle",
+    selectedOption: "border-periwinkle bg-periwinkle/8",
+    selectedDot: "border-periwinkle bg-periwinkle",
+    hoverCta: "hover:bg-periwinkle",
+  },
+  hair: {
+    hoverBorder: "hover:border-purple",
+    selectedOption: "border-purple bg-lavender-tint",
+    selectedDot: "border-purple bg-purple",
+    hoverCta: "hover:bg-purple",
+  },
+};
+
 type KitCardData = {
   id: string; // matches the ids in KITS (hair / muscle / caffeine) so "Explore" opens the right popup
+  href?: string; // dedicated product page route when available
   title: string;
   image: string;
   imageAlt: string;
@@ -25,31 +56,33 @@ type KitCardData = {
 };
 
 // Copy, markers and prices from the brief (section 4). Order: Muscle, Caffeine, Hair.
-// Images: export each kit photo from Figma into public/test-kits/
 const CARDS: KitCardData[] = [
   {
     id: "muscle",
+    href: "/test-kits/muscle-qode",
     title: "Muscle Qode",
     image: "/test-kits/muscle-qode.png",
-    imageAlt: "Muscle Qode DNA test kit",
+    imageAlt: "Muscle Qode buccal swab DNA test kit",
     desc: "Explore selected genetic information associated with muscle-related traits and understand the role genetics may play alongside training and lifestyle.",
     lite: { genes: "ACTN3", price: "₹3,499" },
     pro: { genes: "ACTN3 + ACE", price: "₹4,999" },
   },
   {
     id: "caffeine",
+    href: "/test-kits/caffeine-qode",
     title: "Caffeine Qode",
     image: "/test-kits/caffeine-qode.png",
-    imageAlt: "Caffeine Qode DNA test kit",
+    imageAlt: "Caffeine Qode buccal swab DNA test kit",
     desc: "Explore selected genetic information related to caffeine processing and response, alongside your everyday caffeine habits.",
     lite: { genes: "CYP1A2", price: "₹3,499" },
     pro: { genes: "CYP1A2 + ADORA2A", price: "₹4,999" },
   },
   {
     id: "hair",
+    href: "/test-kits/hair-qode",
     title: "Hair Qode",
     image: "/test-kits/hair-qode.png",
-    imageAlt: "Hair Qode DNA test kit",
+    imageAlt: "Hair Qode buccal swab DNA test kit",
     desc: "Explore selected genetic information associated with hair-related traits and put it into context with your hair-care routine.",
     lite: { genes: "FGFR2", price: "₹3,499" },
     pro: { genes: "FGFR2 + EDAR", price: "₹4,999" },
@@ -60,12 +93,14 @@ function PlanOption({
   label,
   plan,
   selected,
+  theme,
   onSelect,
   className = "",
 }: {
   label: string;
   plan: PlanInfo;
   selected: boolean;
+  theme: CardTheme;
   onSelect: () => void;
   className?: string;
 }) {
@@ -77,7 +112,7 @@ function PlanOption({
       onClick={onSelect}
       className={`relative w-full rounded-[12px] border-[1.5px] px-3.5 py-2.5 text-left transition-colors ${
         selected
-          ? "border-purple bg-lavender-tint"
+          ? theme.selectedOption
           : "border-border bg-mist hover:border-lavender-light"
       } ${className}`}
     >
@@ -87,7 +122,7 @@ function PlanOption({
             aria-hidden="true"
             className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors ${
               selected
-                ? "border-purple bg-purple"
+                ? theme.selectedDot
                 : "border-ink-muted/45 bg-white"
             }`}
           >
@@ -118,6 +153,8 @@ function KitCard({
 }) {
   const [plan, setPlan] = useState<PlanKey>("pro");
   const [added, setAdded] = useState(false);
+  const theme = KIT_THEMES[card.id] ?? KIT_THEMES.hair;
+  const activePlan = plan === "lite" ? card.lite : card.pro;
 
   useEffect(() => {
     if (!added) return;
@@ -132,30 +169,40 @@ function KitCard({
 
   return (
     <li
-      className="reveal-item relative row-span-6 grid grid-rows-subgrid gap-y-0 rounded-[16px] border border-border bg-white p-5 transition-all duration-200 hover:border-purple hover:shadow-md"
+      className={`reveal-item group relative row-span-6 grid grid-rows-subgrid gap-y-0 rounded-[16px] border border-border bg-white p-5 transition-all duration-200 hover:shadow-md ${theme.hoverBorder}`}
       style={{ "--i": index } as CSSProperties}
     >
-      {/* Mouse-only: makes the whole card open the popup. Keyboard and screen
-          reader users use the "Explore details" button below. */}
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={() => onLearnMore(card.id)}
-        className="absolute inset-0 rounded-[16px]"
-      />
+      {/* Mouse-only: makes the whole card navigate or open the popup. Keyboard and
+          screen reader users use the "View details" action below. */}
+      {card.href ? (
+        <Link
+          href={card.href}
+          {...getNewTabProps(card.href)}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0 rounded-[16px]"
+        />
+      ) : (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={() => onLearnMore(card.id)}
+          className="absolute inset-0 rounded-[16px]"
+        />
+      )}
 
-      <div className="relative h-[220px] w-full overflow-hidden rounded-[12px] bg-white sm:h-[236px]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-mist">
         <Image
           src={card.image}
           alt={card.imageAlt}
           fill
           sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
-          className="object-contain object-center"
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </div>
 
-      <h3 className="mt-3.5 font-display text-[21px] font-bold leading-7 tracking-[-0.015em] text-ink-strong">
+      <h3 className="mt-4 font-display text-[21px] font-bold leading-7 tracking-[-0.015em] text-ink-strong">
         {card.title}
       </h3>
 
@@ -172,35 +219,47 @@ function KitCard({
           label="Lite"
           plan={card.lite}
           selected={plan === "lite"}
+          theme={theme}
           onSelect={() => setPlan("lite")}
         />
         <PlanOption
           label="Pro"
           plan={card.pro}
           selected={plan === "pro"}
+          theme={theme}
           onSelect={() => setPlan("pro")}
           className="mt-2"
         />
       </div>
 
       <div className="relative z-10 mt-4 grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          onClick={() => onLearnMore(card.id)}
-          aria-haspopup="dialog"
-          className="flex h-11 w-full items-center justify-center rounded-full border-[1.5px] border-border bg-white px-4 font-display text-[14px] font-medium text-ink-strong transition-colors hover:border-purple hover:text-purple"
-        >
-          Explore details
-        </button>
+        {card.href ? (
+          <Link
+            href={card.href}
+            {...getNewTabProps(card.href)}
+            className="flex h-11 w-full items-center justify-center rounded-full border-[1.5px] border-border bg-white px-3.5 font-display text-[13.5px] font-medium text-ink-strong transition-colors hover:border-purple hover:text-purple"
+          >
+            View details
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onLearnMore(card.id)}
+            aria-haspopup="dialog"
+            className="flex h-11 w-full items-center justify-center rounded-full border-[1.5px] border-border bg-white px-3.5 font-display text-[13.5px] font-medium text-ink-strong transition-colors hover:border-purple hover:text-purple"
+          >
+            View details
+          </button>
+        )}
 
         <button
           type="button"
           onClick={handleAdd}
-          className={`flex h-11 w-full items-center justify-center rounded-full px-4 font-display text-[14px] font-medium text-white transition-colors ${
-            added ? "bg-teal-deep" : "bg-ink-strong hover:bg-purple"
+          className={`flex h-11 w-full items-center justify-center rounded-full px-3.5 font-display text-[13.5px] font-medium text-white transition-colors ${
+            added ? "bg-teal-deep" : `bg-ink-strong ${theme.hoverCta}`
           }`}
         >
-          {added ? "Added ✓" : "Add to cart →"}
+          {added ? "Added ✓" : `Add ${plan === "lite" ? "Lite" : "Pro"} · ${activePlan.price}`}
         </button>
       </div>
     </li>
